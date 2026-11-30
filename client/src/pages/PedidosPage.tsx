@@ -1241,7 +1241,7 @@ export default function PedidosPage({ acessoEquipe = false }: { acessoEquipe?: b
                 );
               })}
             </div>
-            <aside id="enviar-pedido" className="space-y-4 rounded-sm border border-ink/10 bg-white p-5">
+            <aside id="enviar-pedido" className="scroll-mt-28 scroll-mb-36 space-y-4 rounded-sm border border-ink/10 bg-white p-5 lg:scroll-mb-0">
               <h2 className="text-lg">Seu pedido</h2>
               <p className="text-2xl font-medium tabular-nums">{reais(totalComEntrega)}</p>
               {total > 0 && taxaEntregaPedido > 0 ? (
@@ -1755,14 +1755,16 @@ export default function PedidosPage({ acessoEquipe = false }: { acessoEquipe?: b
           <button
             type="button"
             className="flex w-full items-center justify-between gap-3 bg-forest px-4 py-3 text-sm text-paper disabled:opacity-50"
-            disabled={enviando || !dataEntrega}
-            onClick={fecharPeloWhatsApp}
+            disabled={enviando}
+            onClick={() => {
+              document.getElementById("enviar-pedido")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
           >
             <span>
               {itensCarrinho} {itensCarrinho === 1 ? "item" : "itens"}
               {total > 0 ? ` · ${reais(totalComEntrega)}` : ""}
             </span>
-            <span className="font-medium">{dataEntrega ? "Feche pelo WhatsApp" : "Escolha o dia"}</span>
+            <span className="font-medium">Ver carrinho</span>
           </button>
           <button
             type="button"
@@ -1770,7 +1772,7 @@ export default function PedidosPage({ acessoEquipe = false }: { acessoEquipe?: b
             disabled={enviando || (emAtraso && Boolean(cliente) && !ehPessoa(cliente))}
             onClick={() => {
               if (!cliente) {
-                document.getElementById("enviar-pedido")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                document.getElementById("enviar-pedido")?.scrollIntoView({ behavior: "smooth", block: "start" });
                 return;
               }
               void abrirCheckout();
