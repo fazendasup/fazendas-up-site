@@ -297,7 +297,7 @@ export default function PedidosPage({ acessoEquipe = false }: { acessoEquipe?: b
   const [endereco, setEndereco] = useState<EnderecoEntrega>(enderecoVazio);
   const [periodoEntrega, setPeriodoEntrega] = useState<PeriodoEntrega>("manha");
   const [formaPagamento, setFormaPagamento] = useState<FormaPagamento>("pix");
-  const [modalidade, setModalidade] = useState<"entrega" | "retirada">("entrega");
+  const [modalidade, setModalidade] = useState<"entrega" | "retirada">("retirada");
   const [taxaEntregaAbaixo, setTaxaEntregaAbaixo] = useState(20);
   const itensCarrinho = useMemo(
     () => Object.values(carrinho).reduce((soma, qtd) => soma + (qtd > 0 ? qtd : 0), 0),
